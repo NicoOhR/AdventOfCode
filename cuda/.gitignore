@@ -1,0 +1,5 @@
+build/
+# root .gitignore ignores dotfiles; keep these
+!.gitignore
+!.clangd
+!CMakeLists.txt

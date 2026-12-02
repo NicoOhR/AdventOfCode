@@ -1,0 +1,18 @@
+# clangd parses .cu files with clang's own CUDA frontend, reading flags from
+# build/*/compile_commands.json. nvcc-only flags confuse it, so strip them.
+CompileFlags:
+  CompilationDatabase: build/release
+  Add:
+    - --cuda-path=/usr/local/cuda
+    - --cuda-gpu-arch=sm_75
+  Remove:
+    - -forward-unknown-to-host-compiler
+    - --generate-code*
+    - -arch*
+    - -rdc*
+    - --options-file
+    - -Xcompiler*
+    - --expt-*
+    - -G
+    - -lineinfo
+    - -ccbin*
