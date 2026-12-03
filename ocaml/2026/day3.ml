@@ -54,6 +54,13 @@ let rec find_over_grid acc sets idx = function
       in
       find_over_grid (acc + row_count) sets (idx + 1) rest
 
+(*Part 2, with this approach, is not terribly different but the possible pairs become every other tree to the right of the particular element
+The algorithm becomes similar to the first one described, but instead of scanning just that row for more #'s the rest of the grid would be filtered 
+for #'s who's column index is > than the current element, and the grid check changes slightly. A penny smart and a pound daft I'm afriad ;)
+*)
+
+let rec get_grid
+
 let () =
   let ic = open_in "input.txt" in
   let rec build_list l =
